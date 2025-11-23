@@ -1,0 +1,2 @@
+pygatt>=4.0.5
+paho-mqtt>=1.6.1

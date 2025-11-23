@@ -1,0 +1,12 @@
+{
+  "mqtt_broker": "homeassistant.local",
+  "mqtt_port": 1883,
+  "mqtt_user": "homeassistant",
+  "mqtt_password": "your_password_here",
+  "mqtt_topic_prefix": "bedjet",
+  "bedjet_mac": "XX:XX:XX:XX:XX:XX",
+  "bedjet_name": "BEDJET",
+  "log_level": "INFO",
+  "reconnect_delay": 5,
+  "use_fahrenheit": true
+}

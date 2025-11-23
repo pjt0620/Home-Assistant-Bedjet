@@ -1,0 +1,176 @@
+# Home Assistant Configuration for BedJet Enhanced
+# Replace [BEDJET_NAME] with your actual BedJet device name (e.g., BEDJET-2E20)
+
+# Climate entity (recommended)
+mqtt:
+  climate:
+    - name: "BedJet"
+      modes:
+        - "off"
+        - "heat"
+        - "cool"
+        - "dry"
+      fan_modes:
+        - "low"
+        - "medium"
+        - "high"
+        - "auto"
+      mode_state_topic: "bedjet/[BEDJET_NAME]/mode"
+      mode_command_topic: "bedjet/[BEDJET_NAME]/set_mode"
+      temperature_state_topic: "bedjet/[BEDJET_NAME]/target_temp"
+      temperature_command_topic: "bedjet/[BEDJET_NAME]/set_temp"
+      current_temperature_topic: "bedjet/[BEDJET_NAME]/actual_temp"
+      fan_mode_state_topic: "bedjet/[BEDJET_NAME]/fan_speed"
+      fan_mode_command_topic: "bedjet/[BEDJET_NAME]/set_fan"
+      availability_topic: "bedjet/[BEDJET_NAME]/availability"
+      min_temp: 66
+      max_temp: 109
+      temp_step: 1
+      precision: 1.0
+
+# Sensors
+sensor:
+  # Temperature sensors
+  - platform: mqtt
+    name: "BedJet Actual Temperature"
+    state_topic: "bedjet/[BEDJET_NAME]/actual_temp"
+    unit_of_measurement: "°F"
+    device_class: temperature
+    availability_topic: "bedjet/[BEDJET_NAME]/availability"
+
+  - platform: mqtt
+    name: "BedJet Target Temperature"
+    state_topic: "bedjet/[BEDJET_NAME]/target_temp"
+    unit_of_measurement: "°F"
+    device_class: temperature
+    availability_topic: "bedjet/[BEDJET_NAME]/availability"
+
+  - platform: mqtt
+    name: "BedJet Ambient Temperature"
+    state_topic: "bedjet/[BEDJET_NAME]/ambient_temp"
+    unit_of_measurement: "°F"
+    device_class: temperature
+    availability_topic: "bedjet/[BEDJET_NAME]/availability"
+
+  # Fan speed
+  - platform: mqtt
+    name: "BedJet Fan Speed"
+    state_topic: "bedjet/[BEDJET_NAME]/fan_speed"
+    unit_of_measurement: "%"
+    availability_topic: "bedjet/[BEDJET_NAME]/availability"
+
+  # Time remaining
+  - platform: mqtt
+    name: "BedJet Time Remaining"
+    state_topic: "bedjet/[BEDJET_NAME]/time_remaining_string"
+    availability_topic: "bedjet/[BEDJET_NAME]/availability"
+
+  - platform: mqtt
+    name: "BedJet Time Remaining (Seconds)"
+    state_topic: "bedjet/[BEDJET_NAME]/time_remaining_total"
+    unit_of_measurement: "s"
+    device_class: duration
+    availability_topic: "bedjet/[BEDJET_NAME]/availability"
+
+  # Mode sensor
+  - platform: mqtt
+    name: "BedJet Mode"
+    state_topic: "bedjet/[BEDJET_NAME]/mode"
+    availability_topic: "bedjet/[BEDJET_NAME]/availability"
+
+  # Additional status
+  - platform: mqtt
+    name: "BedJet Biorhythm Step"
+    state_topic: "bedjet/[BEDJET_NAME]/bio_sequence_step"
+    availability_topic: "bedjet/[BEDJET_NAME]/availability"
+
+  - platform: mqtt
+    name: "BedJet Notification"
+    state_topic: "bedjet/[BEDJET_NAME]/notify_code"
+    availability_topic: "bedjet/[BEDJET_NAME]/availability"
+
+  # Full status JSON (for advanced users)
+  - platform: mqtt
+    name: "BedJet Status JSON"
+    state_topic: "bedjet/[BEDJET_NAME]/status_json"
+    availability_topic: "bedjet/[BEDJET_NAME]/availability"
+
+# Mode selector
+select:
+  - platform: mqtt
+    name: "BedJet Mode Selector"
+    command_topic: "bedjet/[BEDJET_NAME]/set_mode"
+    state_topic: "bedjet/[BEDJET_NAME]/mode"
+    availability_topic: "bedjet/[BEDJET_NAME]/availability"
+    options:
+      - "off"
+      - "cool"
+      - "heat"
+      - "turbo"
+      - "dry"
+      - "ext_heat"
+
+# Control buttons selector
+  - platform: mqtt
+    name: "BedJet Controls"
+    command_topic: "bedjet/[BEDJET_NAME]/control"
+    availability_topic: "bedjet/[BEDJET_NAME]/availability"
+    options:
+      - "fan_up"
+      - "fan_down"
+      - "temp_up"
+      - "temp_down"
+
+# Preset selector
+  - platform: mqtt
+    name: "BedJet Presets"
+    command_topic: "bedjet/[BEDJET_NAME]/preset"
+    availability_topic: "bedjet/[BEDJET_NAME]/availability"
+    options:
+      - "m1"
+      - "m2"
+      - "m3"
+
+# Number inputs for direct control
+number:
+  - platform: mqtt
+    name: "BedJet Set Temperature"
+    command_topic: "bedjet/[BEDJET_NAME]/set_temp"
+    state_topic: "bedjet/[BEDJET_NAME]/target_temp"
+    availability_topic: "bedjet/[BEDJET_NAME]/availability"
+    min: 66
+    max: 109
+    step: 1
+    unit_of_measurement: "°F"
+    mode: slider
+
+  - platform: mqtt
+    name: "BedJet Set Fan Speed"
+    command_topic: "bedjet/[BEDJET_NAME]/set_fan"
+    state_topic: "bedjet/[BEDJET_NAME]/fan_speed"
+    availability_topic: "bedjet/[BEDJET_NAME]/availability"
+    min: 5
+    max: 100
+    step: 5
+    unit_of_measurement: "%"
+    mode: slider
+
+  - platform: mqtt
+    name: "BedJet Runtime (Minutes)"
+    command_topic: "bedjet/[BEDJET_NAME]/set_runtime"
+    state_topic: "bedjet/[BEDJET_NAME]/time_remaining_total"
+    availability_topic: "bedjet/[BEDJET_NAME]/availability"
+    min: 0
+    max: 600
+    step: 5
+    unit_of_measurement: "min"
+    mode: box
+
+# Binary sensor for availability
+binary_sensor:
+  - platform: mqtt
+    name: "BedJet Available"
+    state_topic: "bedjet/[BEDJET_NAME]/availability"
+    payload_on: "online"
+    payload_off: "offline"
+    device_class: connectivity

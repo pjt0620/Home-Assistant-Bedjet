@@ -1,0 +1,14 @@
+[Unit]
+Description=BedJet MQTT Bridge
+After=network.target bluetooth.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/Home-Assistant-Bedjet
+ExecStart=/usr/bin/python3 /home/pi/Home-Assistant-Bedjet/bedjet_mqtt_bridge.py -c /home/pi/Home-Assistant-Bedjet/config.json
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
